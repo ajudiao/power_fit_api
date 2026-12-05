@@ -14,7 +14,7 @@ describe("Check-in Metrics (e2e)", () => {
   });
 
   it("should be able to return the user's check-in count", async () => {
-    const { token } = await createAndAuthenticateUser();
+    const { token } = await createAndAuthenticateUser(app, "USER");
 
     const user = await prisma.user.findFirstOrThrow();
 

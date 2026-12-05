@@ -14,7 +14,7 @@ describe("Register (e2e)", () => {
   });
 
   it("should be able to create a gym", async () => {
-    const { token } = await createAndAuthenticateUser();
+    const { token } = await createAndAuthenticateUser(app, "ADMIN");
 
     const response = await request(app.server)
       .post("/gyms")

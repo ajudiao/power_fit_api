@@ -14,7 +14,7 @@ describe("Nearby Gyms (e2e)", () => {
 
   it("should be able to list nearby gyms", async () => {
     // -8.8259776,13.280596
-    const { token } = await createAndAuthenticateUser();
+    const { token } = await createAndAuthenticateUser(app, "ADMIN");
 
     await request(app.server)
       .post("/gyms")
