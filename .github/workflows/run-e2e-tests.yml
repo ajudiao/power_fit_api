@@ -1,0 +1,37 @@
+name: Run E2E Tests
+
+on: [push]
+
+jobs:
+  run-e2e-tests:
+    name: Run E2E Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: docker
+          POSTGRES_USER: docker
+          POSTGRES_DB: apisolid
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U docker -d apisolid"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://docker:docker@localhost:5433/apisolid?schema=public
+      JWT_SECRET: e2e_test_jwt_secret
+      NODE_ENV: test
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "npm"
+
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx vitest run --project e2e
