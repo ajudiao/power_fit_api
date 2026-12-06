@@ -1,6 +1,6 @@
 name: Run Unit Tests
 
-on: [push, pull_re]
+on: [push]
 
 jobs:
   run-unit-tests:
