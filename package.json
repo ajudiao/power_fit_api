@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "tsup src/server.ts --format esm --out-dir dist",
     "start:dev": "tsx --watch src/server.ts",
     "test": "vitest run --project unit",
     "test:e2e": "vitest run --project e2e",

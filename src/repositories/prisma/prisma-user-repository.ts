@@ -3,6 +3,13 @@ import { prisma } from "@/lib/prisma.js";
 import type { UserRepository } from "../user-repository.js";
 
 export class PrismaUserRepository implements UserRepository {
+  async delete(id: string): Promise<void> {
+      await prisma.user.delete({
+        where: {
+          id
+        }
+      })
+  }
   async create(data: Prisma.UserCreateInput) {
     const user = await prisma.user.create({
       data,

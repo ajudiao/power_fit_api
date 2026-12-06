@@ -17,11 +17,15 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
   try {
     const registerUseCase = makeRegisterUserCase();
 
-    await registerUseCase.execute({
+    const { user } = await registerUseCase.execute({
       name,
       email,
       password,
       role,
+    });
+
+    return reply.status(201).send({
+      user,
     });
   } catch (error) {
     if (error instanceof UserAlreadyExistsError) {
@@ -33,6 +37,4 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
 
     throw error;
   }
-
-  return reply.status(201).send();
 }
