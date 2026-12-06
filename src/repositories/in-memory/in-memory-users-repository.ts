@@ -3,6 +3,9 @@ import type { UserRepository } from "../user-repository.js";
 import { randomUUID } from "node:crypto";
 
 export class InMemoryUserRepository implements UserRepository {
+  delete(id: string): Promise<void> {
+      throw new Error("Method not implemented.");
+  }
   public items: User[] = [];
   async findByEmail(email: string): Promise<User | null> {
     const user = this.items.find((item) => item.email === email);
